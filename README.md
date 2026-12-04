@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Praxis AstraCore
 
-## Getting Started
+Веб-платформа футбольной аналитики: матчи, турнирные таблицы, статистика команд и игроков.
+Этот репозиторий - фронтенд на Next.js. Сейчас здесь первая версия визуального направления:
+тёмная тема и карточка матча.
 
-First, run the development server:
+## Что сделано
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Тёмная тема «Ночной стадион»: тёмный фон, один зелёный акцент, цвета для побед, поражений и Live
+- Шрифт Geist с поддержкой кириллицы
+- Компонент карточки матча `MatchCard` с тремя состояниями: идёт (Live), завершён, скоро
+- Главная страница с тестовыми матчами
+
+## Технологии
+
+| Что | Для чего |
+| --- | --- |
+| [Next.js](https://nextjs.org) (App Router) + React | Основа сайта |
+| TypeScript | Проверка типов в коде |
+| [Tailwind CSS](https://tailwindcss.com) | Стили |
+| [shadcn/ui](https://ui.shadcn.com) (Base UI, пресет Nova) | Готовые компоненты: кнопки, карточки, вкладки, таблицы |
+| [Recharts](https://recharts.org) | Графики (через компонент Chart из shadcn/ui) |
+| [TanStack Table](https://tanstack.com/table) | Таблицы с сортировкой и фильтрами |
+| [Motion](https://motion.dev) | Анимации |
+
+Все библиотеки бесплатные (лицензии MIT).
+
+## Как запустить проект
+
+1. Установите [Node.js](https://nodejs.org) (версия LTS) и [Git](https://git-scm.com).
+2. Скачайте проект:
+   ```bash
+   git clone https://github.com/bitboxer123/praxis-astracore.git
+   cd praxis-astracore
+   ```
+3. Установите зависимости:
+   ```bash
+   npm install
+   ```
+4. Запустите сервер разработки:
+   ```bash
+   npm run dev
+   ```
+5. Откройте в браузере http://localhost:3000
+
+## Команды
+
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | Запускает сайт для разработки (изменения видны сразу) |
+| `npm run build` | Собирает готовую версию сайта |
+| `npm run start` | Запускает собранную версию |
+| `npm run lint` | Проверяет код на ошибки |
+
+## Структура проекта
+
+```
+praxis-astracore/
+├── app/
+│   ├── globals.css      # стили и цвета темы Praxis AstraCore
+│   ├── layout.tsx       # общий каркас всех страниц: шрифт, тёмная тема
+│   └── page.tsx         # главная страница со списком матчей
+├── components/
+│   ├── ui/              # компоненты shadcn/ui (button, card, table и др.)
+│   └── match-card.tsx   # карточка матча
+├── lib/
+│   └── utils.ts         # вспомогательные функции
+└── public/              # картинки и иконки
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Цвета темы
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Роль | Цвет |
+| --- | --- |
+| Фон страницы | `#0F1115` |
+| Фон карточки | `#181B21` |
+| Граница | `#2A2F38` |
+| Основной текст | `#F2F4F7` |
+| Второстепенный текст | `#9AA3AF` |
+| Акцент, победа | `#22C55E` |
+| Поражение, ошибка | `#EF4444` |
+| Live | `#F43F5E` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Все цвета задаются переменными в `app/globals.css`. Чтобы поменять цвет на всём сайте,
+достаточно изменить его в одном месте.
 
-## Learn More
+## Документация
 
-To learn more about Next.js, take a look at the following resources:
+- [Praxis AstraCore — визуальное направление v1](https://claude.ai/artifact/RcjvymQNTPdp11t4p2aRak) —
+  референсы, сравнение библиотек, выбор визуального направления и пошаговая инструкция
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Что дальше
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Таблица турнира
+- [ ] Страница матча со статистикой
+- [ ] Подключение к API (NestJS) и базе данных (PostgreSQL)
